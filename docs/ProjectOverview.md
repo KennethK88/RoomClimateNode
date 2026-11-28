@@ -179,6 +179,8 @@ and sequence diagrams.
 - Test measurement processing using fake components
 - Test applicable error conditions and boundary values
 
+Unit tests for reusable library components are maintained in the EmbeddedNodeLibs repository.
+
 ### Embedded Tests
 
 - Verify sensor communication on target hardware
