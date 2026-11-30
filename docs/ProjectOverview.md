@@ -183,9 +183,9 @@ Unit tests for reusable library components are maintained in the EmbeddedNodeLib
 
 ### Embedded Tests
 
-- Verify sensor communication on target hardware
-- Verify battery voltage measurement
-- Verify Wi-Fi and MQTT communication
+- Verify SHT31 sensor communication on target hardware
+
+Embedded tests for reusable library components are maintained in the EmbeddedNodeLibs repository.
 
 ### Manual System Tests
 
