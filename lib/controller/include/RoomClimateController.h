@@ -42,7 +42,8 @@
  * - Process OTA update requests and execute maintenance windows
  * - Trigger temperature, humidity, and battery voltage measurements
  * - Collect measurement values through the SensorCoordinator
- * - Publish measurement values via MQTT
+ * - Validate measurement values through the SensorValidator
+ * - Publish only valid measurement values via MQTT
  * - Request deep sleep after completing the application cycle
  *
  * @note The controller depends on abstract sensor driver interfaces,
@@ -127,10 +128,10 @@ class RoomClimateController
          *
          * After OTA processing, the method acquires temperature, humidity,
          * and battery measurements, collects the results through the
-         * SensorCoordinator, and publishes them via MQTT.
+         * SensorCoordinator, and validates them through the SensorValidator.
          *
-         * @note Measurement validation is currently performed, but its
-         * results do not affect MQTT publishing.
+         * Each measurement is evaluated independently and only valid
+         * measurements are published via MQTT.
          *
          * @note If Wi-Fi or MQTT connectivity cannot be established, the
          * measurement cycle is aborted and deep sleep is requested.

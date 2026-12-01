@@ -73,7 +73,9 @@ package "RoomClimateNode" {
 
     package "MQTT publishing" {
         class MqttMeasurementPublisher {
-            +publish(measurements : const Measurements&) : bool
+            +publishTemperature(temperature : Temperature) : bool
+            +publishHumidity(humidity : Humidity) : bool
+            +publishBatteryLevel(batteryLevel : BatteryLevel) : bool
         }
     }
 
@@ -213,7 +215,9 @@ SensorValidator ..> Measurements
 SensorValidator ..> ValidationResults
 
 MqttMeasurementPublisher --> MqttClientService
-MqttMeasurementPublisher ..> Measurements
+
+RoomClimateController ..> Measurements
+RoomClimateController ..> ValidationResults
 
 ' ============================================================
 ' MQTT dependencies of reusable services
@@ -224,9 +228,10 @@ MqttOtaStatusPublisher --> MqttClientService
 MqttFirmwareVersionPublisher --> MqttClientService
 
 
-note right of SensorValidator
-  Validation results are currently not used
-  to control MQTT measurement publishing.
+note right of RoomClimateController
+  Measurement values are published independently
+  based on their individual validation results.
+  Invalid measurements are not published.
 end note
 
 @enduml

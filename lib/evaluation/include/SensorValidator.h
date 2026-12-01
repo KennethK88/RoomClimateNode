@@ -11,12 +11,18 @@
 /**
  * @brief Validates temperature, humidity, and battery level measurements.
  *
- * Evaluates sensor measurements against application-specific validation rules
- * to identify uninitialized, erroneous, or implausible values.
+ * Evaluates sensor measurements against defined validation rules
+ * to identify uninitialized, erroneous, or out-of-range values.
+ *
+ * Temperature and humidity validation limits are based on the
+ * specified measurement ranges of the SHT31 sensor.
  *
  * The validation results are provided as individual flags within a
  * ValidationResults structure, allowing each measurement to be
  * evaluated independently.
+ * 
+ * Non-finite temperature and humidity values (NaN and infinity)
+ * are considered invalid.
  */
 class SensorValidator
 {
@@ -28,7 +34,7 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @param validationResults Structure receiving the validation result.
          */
-        void validateTemperature(const Measurements& measurements, ValidationResults& validationResults);
+        void validateTemperature(const Measurements& measurements, ValidationResults& validationResults) const;
 
         /**
          * @brief Validates the relative humidity measurement.
@@ -36,7 +42,7 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @param validationResults Structure receiving the validation result.
          */   
-        void validateHumidity(const Measurements& measurements, ValidationResults& validationResults);
+        void validateHumidity(const Measurements& measurements, ValidationResults& validationResults) const;
 
         /**
          * @brief Validates the battery level measurement.
@@ -44,7 +50,7 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @param validationResults Structure receiving the validation result.
          */
-        void validateBatteryLevel(const Measurements& measurements, ValidationResults& validationResults);
+        void validateBatteryLevel(const Measurements& measurements, ValidationResults& validationResults) const;
 
     public:
 
@@ -57,5 +63,5 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @return Validation results for all measurements.
          */
-        ValidationResults validateAllSensors(const Measurements& measurements);
+        ValidationResults validateAllSensors(const Measurements& measurements) const;
 };

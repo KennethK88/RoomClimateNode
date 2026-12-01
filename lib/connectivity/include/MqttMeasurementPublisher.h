@@ -1,7 +1,8 @@
 #pragma once
 
-#include "Measurements.h"
+#include "Types.h"
 
+#include <BatteryTypes.h>
 #include <MqttClientService.h>
 
 /**
@@ -32,13 +33,26 @@ class MqttMeasurementPublisher
         MqttMeasurementPublisher(MqttClientService& mqttClientService) : mqttClientService(mqttClientService) {}
 
         /**
-         * @brief Publishes temperature, humidity, and battery level measurements.
+         * @brief Publishes the temperature measurement via MQTT.
          *
-         * Each measurement is published to its corresponding MQTT topic.
-         *
-         * @param measurements Measurement values to publish.
-         * @return true if all MQTT publish operations succeed,
-         *         false if at least one operation fails.
+         * @param temperature Temperature in degrees Celsius.
+         * @return true if the MQTT publish operation succeeds, otherwise false.
          */
-        bool publish(const Measurements& measurements);
+        bool publishTemperature(Temperature temperature) const;
+
+        /**
+         * @brief Publishes the relative humidity measurement via MQTT.
+         *
+         * @param humidity Relative humidity in percent.
+         * @return true if the MQTT publish operation succeeds, otherwise false.
+         */
+        bool publishHumidity(Humidity humidity) const;
+
+        /**
+         * @brief Publishes the battery level measurement via MQTT.
+         *
+         * @param batteryLevel Battery level in percent.
+         * @return true if the MQTT publish operation succeeds, otherwise false.
+         */
+        bool publishBatteryLevel(BatteryLevel batteryLevel) const;
 };

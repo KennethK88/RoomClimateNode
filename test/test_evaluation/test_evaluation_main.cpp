@@ -25,6 +25,8 @@ void test_temperature_equals_nan_should_be_invalid();
 void test_temperature_below_min_valid_should_be_invalid();
 void test_temperature_above_max_valid_should_be_invalid();
 void test_temperature_measurement_error_should_be_invalid();
+void test_temperature_equals_positive_infinity_should_be_invalid();
+void test_temperature_equals_negative_infinity_should_be_invalid();
 
 // Humidity
 void test_humidity_not_initialized_should_be_invalid();
@@ -34,6 +36,8 @@ void test_humidity_equals_nan_should_be_invalid();
 void test_humidity_below_min_valid_should_be_invalid();
 void test_humidity_above_max_valid_should_be_invalid();
 void test_humidity_measurement_error_should_be_invalid();
+void test_humidity_equals_positive_infinity_should_be_invalid();
+void test_humidity_equals_negative_infinity_should_be_invalid();
 
 // Battery Level
 void test_battery_level_not_initialized_should_be_invalid();
@@ -58,6 +62,8 @@ int main() {
     RUN_TEST(test_temperature_below_min_valid_should_be_invalid);
     RUN_TEST(test_temperature_above_max_valid_should_be_invalid);
     RUN_TEST(test_temperature_measurement_error_should_be_invalid);
+    RUN_TEST(test_temperature_equals_positive_infinity_should_be_invalid);
+    RUN_TEST(test_temperature_equals_negative_infinity_should_be_invalid);
 
     // Humidity
     RUN_TEST(test_humidity_not_initialized_should_be_invalid);
@@ -67,6 +73,8 @@ int main() {
     RUN_TEST(test_humidity_below_min_valid_should_be_invalid);
     RUN_TEST(test_humidity_above_max_valid_should_be_invalid);
     RUN_TEST(test_humidity_measurement_error_should_be_invalid);
+    RUN_TEST(test_humidity_equals_positive_infinity_should_be_invalid);
+    RUN_TEST(test_humidity_equals_negative_infinity_should_be_invalid);
 
     // Battery Level
     RUN_TEST(test_battery_level_not_initialized_should_be_invalid);

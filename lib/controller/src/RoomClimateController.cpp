@@ -71,7 +71,9 @@ void RoomClimateController::update()
     batteryDriver.readVoltage();
     const Measurements measurements = sensorCoordinator.readAllSensors();
     const ValidationResults validationResults = sensorValidator.validateAllSensors(measurements);
-    mqttMeasurementPublisher.publish(measurements);
+    if (validationResults.temperatureValid) mqttMeasurementPublisher.publishTemperature(measurements.temperature);
+    if (validationResults.humidityValid) mqttMeasurementPublisher.publishHumidity(measurements.humidity);
+    if (validationResults.batteryLevelValid) mqttMeasurementPublisher.publishBatteryLevel(measurements.batteryLevel);
     mqttClientService.disconnect();
     powerManager.enterDeepSleep();
 }

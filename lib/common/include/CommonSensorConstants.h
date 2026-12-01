@@ -24,19 +24,16 @@ namespace SensorConstants
     constexpr Temperature TEMPERATURE_NOT_INITIALIZED = -100.0f;
 
     /**
-     * @brief Minimum valid temperature in degrees Celsius.
+     * @brief Minimum valid temperature in degrees Celsius
+     * according to the SHT31 datasheet.
      */
-    constexpr Temperature TEMPERATURE_MIN_VALID = -20.0f;
+    constexpr Temperature TEMPERATURE_MIN_VALID = -40.0f;
 
     /**
-     * @brief Maximum valid temperature in degrees Celsius.
+     * @brief Maximum valid temperature in degrees Celsius
+     * according to the SHT31 datasheet.
      */
-    constexpr Temperature TEMPERATURE_MAX_VALID = 40.0f;
-
-    /**
-     * @brief Valid dummy temperature value used for testing.
-     */
-    constexpr Temperature TEMPERATURE_DUMMY_VALID = 20.0f;
+    constexpr Temperature TEMPERATURE_MAX_VALID = 125.0f;
 
     /**
      * @brief Error value indicating a failed temperature measurement.
@@ -49,19 +46,16 @@ namespace SensorConstants
     constexpr Humidity HUMIDITY_NOT_INITIALIZED = -100.0f;
 
     /**
-     * @brief Minimum valid relative humidity in percent.
+     * @brief Minimum valid relative humidity in percent
+     * according to the SHT31 datasheet.
      */
     constexpr Humidity HUMIDITY_MIN_VALID = 0.0f;
 
     /**
-     * @brief Maximum valid relative humidity in percent.
+     * @brief Maximum valid relative humidity in percent
+     * according to the SHT31 datasheet.
      */
     constexpr Humidity HUMIDITY_MAX_VALID = 100.0f;
-
-    /**
-     * @brief Valid dummy humidity value used for testing.
-     */
-    constexpr Humidity HUMIDITY_DUMMY_VALID = 35.0f;
 
     /**
      * @brief Error value indicating a failed humidity measurement.
