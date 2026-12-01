@@ -11,8 +11,11 @@
 /**
  * @brief Validates temperature, humidity, and battery level measurements.
  *
- * Evaluates sensor measurements against application-specific validation rules
- * to identify uninitialized, erroneous, or implausible values.
+ * Evaluates sensor measurements against defined validation rules
+ * to identify uninitialized, erroneous, or out-of-range values.
+ *
+ * Temperature and humidity validation limits are based on the
+ * specified measurement ranges of the SHT31 sensor.
  *
  * The validation results are provided as individual flags within a
  * ValidationResults structure, allowing each measurement to be
