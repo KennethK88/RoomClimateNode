@@ -28,7 +28,7 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @param validationResults Structure receiving the validation result.
          */
-        void validateTemperature(const Measurements& measurements, ValidationResults& validationResults);
+        void validateTemperature(const Measurements& measurements, ValidationResults& validationResults) const;
 
         /**
          * @brief Validates the relative humidity measurement.
@@ -36,7 +36,7 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @param validationResults Structure receiving the validation result.
          */   
-        void validateHumidity(const Measurements& measurements, ValidationResults& validationResults);
+        void validateHumidity(const Measurements& measurements, ValidationResults& validationResults) const;
 
         /**
          * @brief Validates the battery level measurement.
@@ -44,7 +44,7 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @param validationResults Structure receiving the validation result.
          */
-        void validateBatteryLevel(const Measurements& measurements, ValidationResults& validationResults);
+        void validateBatteryLevel(const Measurements& measurements, ValidationResults& validationResults) const;
 
     public:
 
@@ -57,5 +57,5 @@ class SensorValidator
          * @param measurements Measurement values to validate.
          * @return Validation results for all measurements.
          */
-        ValidationResults validateAllSensors(const Measurements& measurements);
+        ValidationResults validateAllSensors(const Measurements& measurements) const;
 };

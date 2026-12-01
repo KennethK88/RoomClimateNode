@@ -12,19 +12,23 @@ namespace
     const char* batteryLevelTopic = MQTT_BASE_TOPIC "/battery_level";
 }
 
-bool MqttMeasurementPublisher::publish(const Measurements& measurements)
+bool MqttMeasurementPublisher::publishTemperature(Temperature temperature) const
 {
-    char temperature[SIZE_PAYLOAD];
-    char humidity[SIZE_PAYLOAD];
-    char batteryLevel[SIZE_PAYLOAD];
+    char temperaturePayload[SIZE_PAYLOAD];
+    std::snprintf(temperaturePayload, SIZE_PAYLOAD, "%.1f", temperature);
+    return mqttClientService.publish(temperatureTopic, temperaturePayload, true);
+}
 
-    std::snprintf(temperature, SIZE_PAYLOAD, "%.1f", measurements.temperature);
-    std::snprintf(humidity, SIZE_PAYLOAD, "%d", static_cast<int>(std::round(measurements.humidity)));
-    std::snprintf(batteryLevel, SIZE_PAYLOAD, "%d", static_cast<int>(measurements.batteryLevel));
+bool MqttMeasurementPublisher::publishHumidity(Humidity humidity) const
+{
+    char humidityPayload[SIZE_PAYLOAD];
+    std::snprintf(humidityPayload, SIZE_PAYLOAD, "%d", static_cast<int>(std::round(humidity)));
+    return mqttClientService.publish(humidityTopic, humidityPayload, true);
+}
 
-    bool temperaturePublished = mqttClientService.publish(temperatureTopic, temperature, true);
-    bool humidityPublished = mqttClientService.publish(humidityTopic, humidity, true);
-    bool batteryLevelPublished = mqttClientService.publish(batteryLevelTopic, batteryLevel, true);
-
-    return (temperaturePublished && humidityPublished && batteryLevelPublished);
+bool MqttMeasurementPublisher::publishBatteryLevel(BatteryLevel batteryLevel) const
+{
+    char batteryLevelPayload[SIZE_PAYLOAD];
+    std::snprintf(batteryLevelPayload, SIZE_PAYLOAD, "%d", static_cast<int>(batteryLevel));
+    return mqttClientService.publish(batteryLevelTopic, batteryLevelPayload, true);
 }

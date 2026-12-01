@@ -1,7 +1,8 @@
 #pragma once
 
-#include "Measurements.h"
+#include "Types.h"
 
+#include <BatteryTypes.h>
 #include <MqttClientService.h>
 
 /**
@@ -40,5 +41,7 @@ class MqttMeasurementPublisher
          * @return true if all MQTT publish operations succeed,
          *         false if at least one operation fails.
          */
-        bool publish(const Measurements& measurements);
+        bool publishTemperature(Temperature temperature) const;
+        bool publishHumidity(Humidity humidity) const;
+        bool publishBatteryLevel(BatteryLevel batteryLevel) const;
 };

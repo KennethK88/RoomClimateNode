@@ -1,4 +1,5 @@
 #include "SensorValidator.h"
+#include "CommonSensorConstants.h"
 
 #include <BatteryConstants.h>
 
@@ -8,7 +9,7 @@ namespace
 {
     bool validateSensor(float value, float init, float min, float max, float error)
     {
-        return (!std::isnan(value) && (value != init) && (value != error) && (value >= min) && (value <= max));
+        return (std::isfinite(value) && (value != init) && (value != error) && (value >= min) && (value <= max));
     }
 
     bool validateSensor(BatteryLevel value, BatteryLevel init, BatteryLevel min, BatteryLevel max)
@@ -17,7 +18,7 @@ namespace
     }
 }
 
-void SensorValidator::validateTemperature(const Measurements& measurements, ValidationResults& validationResults)
+void SensorValidator::validateTemperature(const Measurements& measurements, ValidationResults& validationResults) const
 {
     validationResults.temperatureValid = validateSensor(measurements.temperature,
                                             SensorConstants::TEMPERATURE_NOT_INITIALIZED,
@@ -26,7 +27,7 @@ void SensorValidator::validateTemperature(const Measurements& measurements, Vali
                                             SensorConstants::TEMPERATURE_MEASUREMENT_ERROR);
 }
 
-void SensorValidator::validateHumidity(const Measurements& measurements, ValidationResults& validationResults) 
+void SensorValidator::validateHumidity(const Measurements& measurements, ValidationResults& validationResults) const
 {
     validationResults.humidityValid = validateSensor(measurements.humidity,
                                         SensorConstants::HUMIDITY_NOT_INITIALIZED,
@@ -35,7 +36,7 @@ void SensorValidator::validateHumidity(const Measurements& measurements, Validat
                                         SensorConstants::HUMIDITY_MEASUREMENT_ERROR);
 }
 
-void SensorValidator::validateBatteryLevel(const Measurements& measurements, ValidationResults& validationResults) 
+void SensorValidator::validateBatteryLevel(const Measurements& measurements, ValidationResults& validationResults) const
 {
     validationResults.batteryLevelValid = validateSensor(measurements.batteryLevel,
                                         BatteryConstants::BATTERY_LEVEL_NOT_INITIALIZED,
@@ -43,7 +44,7 @@ void SensorValidator::validateBatteryLevel(const Measurements& measurements, Val
                                         BatteryConstants::BATTERY_LEVEL_MAX);
 }
 
-ValidationResults SensorValidator::validateAllSensors(const Measurements& measurements)
+ValidationResults SensorValidator::validateAllSensors(const Measurements& measurements) const
 {
     ValidationResults validationResults;
     validateTemperature(measurements, validationResults);
