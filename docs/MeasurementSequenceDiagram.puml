@@ -14,6 +14,7 @@ participant "MqttClient\nService" as MQTT
 participant "Sht31Driver" as SHT31
 participant "ESP32Battery\nDriver" as Battery
 participant "Sensor\nCoordinator" as Coordinator
+participant "Sensor\nValidator" as Validator
 participant "MqttMeasurement\nPublisher" as Publisher
 participant "PowerManager" as Power
 
@@ -76,22 +77,40 @@ end note
 Coordinator --> Controller: Measurements
 deactivate Coordinator
 
-note over Controller
-  SensorValidator.validateAllSensors(measurements)
-  Validation results are currently ignored by the publishing logic.
-end note
+== Measurement validation ==
+Controller -> Validator: validateAllSensors(measurements)
+activate Validator
+Validator --> Controller: ValidationResults
+deactivate Validator
 
 == MQTT publishing ==
-Controller -> Publisher: publish(measurements)
-activate Publisher
-Publisher -> MQTT: publish(temperature, retain=true)
-MQTT --> Publisher: bool
-Publisher -> MQTT: publish(humidity, retain=true)
-MQTT --> Publisher: bool
-Publisher -> MQTT: publish(battery level, retain=true)
-MQTT --> Publisher: bool
-Publisher --> Controller: true if all succeeded
-deactivate Publisher
+
+opt validationResults.temperatureValid
+  Controller -> Publisher: publishTemperature(measurements.temperature)
+  activate Publisher
+  Publisher -> MQTT: publish(temperature, retain=true)
+  MQTT --> Publisher: bool
+  Publisher --> Controller: bool
+  deactivate Publisher
+end
+
+opt validationResults.humidityValid
+  Controller -> Publisher: publishHumidity(measurements.humidity)
+  activate Publisher
+  Publisher -> MQTT: publish(humidity, retain=true)
+  MQTT --> Publisher: bool
+  Publisher --> Controller: bool
+  deactivate Publisher
+end
+
+opt validationResults.batteryLevelValid
+  Controller -> Publisher: publishBatteryLevel(measurements.batteryLevel)
+  activate Publisher
+  Publisher -> MQTT: publish(battery level, retain=true)
+  MQTT --> Publisher: bool
+  Publisher --> Controller: bool
+  deactivate Publisher
+end
 
 == Deep sleep ==
 Controller -> MQTT: disconnect()
