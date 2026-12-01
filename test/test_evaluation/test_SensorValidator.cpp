@@ -1,8 +1,9 @@
-#include <unity.h>
 #include <SensorValidator.h>
 #include <BatteryConstants.h>
 #include <CommonSensorConstants.h>
-#include <cmath>
+
+#include <unity.h>
+#include <limits>
 
 namespace
 {
@@ -110,7 +111,7 @@ void test_temperature_equals_nan_should_be_invalid()
     SensorValidator sensorValidator;
     Measurements measurements;
 
-    measurements.temperature = NAN;
+    measurements.temperature = std::numeric_limits<Temperature>::quiet_NaN();
     measurements.humidity = SensorConstants::HUMIDITY_DUMMY_VALID;
     measurements.batteryLevel = BATTERY_LEVEL_DUMMY_VALID;
 
@@ -244,7 +245,7 @@ void test_humidity_equals_nan_should_be_invalid()
     Measurements measurements;
 
     measurements.temperature = SensorConstants::TEMPERATURE_DUMMY_VALID;
-    measurements.humidity = NAN;
+    measurements.humidity = std::numeric_limits<Humidity>::quiet_NaN();
     measurements.batteryLevel = BATTERY_LEVEL_DUMMY_VALID;
 
     // Act
@@ -389,3 +390,78 @@ void test_battery_level_above_max_valid_should_be_invalid()
     TEST_ASSERT_FALSE(validationResults.batteryLevelValid);
 }
 
+void test_temperature_equals_positive_infinity_should_be_invalid()
+{
+    // Arrange
+    SensorValidator sensorValidator;
+    Measurements measurements;
+
+    measurements.temperature = std::numeric_limits<Temperature>::infinity();
+    measurements.humidity = SensorConstants::HUMIDITY_DUMMY_VALID;
+    measurements.batteryLevel = BATTERY_LEVEL_DUMMY_VALID;
+
+    // Act
+    ValidationResults validationResults = sensorValidator.validateAllSensors(measurements);
+    
+    // Assert
+    TEST_ASSERT_FALSE(validationResults.temperatureValid);
+    TEST_ASSERT_TRUE(validationResults.humidityValid);
+    TEST_ASSERT_TRUE(validationResults.batteryLevelValid);
+}
+
+void test_temperature_equals_negative_infinity_should_be_invalid()
+{
+    // Arrange
+    SensorValidator sensorValidator;
+    Measurements measurements;
+
+    measurements.temperature = -std::numeric_limits<Temperature>::infinity();
+    measurements.humidity = SensorConstants::HUMIDITY_DUMMY_VALID;
+    measurements.batteryLevel = BATTERY_LEVEL_DUMMY_VALID;
+
+    // Act
+    ValidationResults validationResults = sensorValidator.validateAllSensors(measurements);
+    
+    // Assert
+    TEST_ASSERT_FALSE(validationResults.temperatureValid);
+    TEST_ASSERT_TRUE(validationResults.humidityValid);
+    TEST_ASSERT_TRUE(validationResults.batteryLevelValid);
+}
+
+void test_humidity_equals_positive_infinity_should_be_invalid()
+{
+    // Arrange
+    SensorValidator sensorValidator;
+    Measurements measurements;
+
+    measurements.temperature = SensorConstants::TEMPERATURE_DUMMY_VALID;
+    measurements.humidity = std::numeric_limits<Humidity>::infinity();
+    measurements.batteryLevel = BATTERY_LEVEL_DUMMY_VALID;
+
+    // Act
+    ValidationResults validationResults = sensorValidator.validateAllSensors(measurements);
+    
+    // Assert
+    TEST_ASSERT_TRUE(validationResults.temperatureValid);
+    TEST_ASSERT_FALSE(validationResults.humidityValid);
+    TEST_ASSERT_TRUE(validationResults.batteryLevelValid);
+}
+
+void test_humidity_equals_negative_infinity_should_be_invalid()
+{
+    // Arrange
+    SensorValidator sensorValidator;
+    Measurements measurements;
+
+    measurements.temperature = SensorConstants::TEMPERATURE_DUMMY_VALID;
+    measurements.humidity = -std::numeric_limits<Humidity>::infinity();
+    measurements.batteryLevel = BATTERY_LEVEL_DUMMY_VALID;
+
+    // Act
+    ValidationResults validationResults = sensorValidator.validateAllSensors(measurements);
+    
+    // Assert
+    TEST_ASSERT_TRUE(validationResults.temperatureValid);
+    TEST_ASSERT_FALSE(validationResults.humidityValid);
+    TEST_ASSERT_TRUE(validationResults.batteryLevelValid);
+}
