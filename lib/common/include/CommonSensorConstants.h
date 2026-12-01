@@ -36,11 +36,6 @@ namespace SensorConstants
     constexpr Temperature TEMPERATURE_MAX_VALID = 125.0f;
 
     /**
-     * @brief Valid dummy temperature value used for testing.
-     */
-    constexpr Temperature TEMPERATURE_DUMMY_VALID = 20.0f;
-
-    /**
      * @brief Error value indicating a failed temperature measurement.
      */
     constexpr Temperature TEMPERATURE_MEASUREMENT_ERROR = -999.0f;
@@ -61,11 +56,6 @@ namespace SensorConstants
      * according to the SHT31 datasheet.
      */
     constexpr Humidity HUMIDITY_MAX_VALID = 100.0f;
-
-    /**
-     * @brief Valid dummy humidity value used for testing.
-     */
-    constexpr Humidity HUMIDITY_DUMMY_VALID = 35.0f;
 
     /**
      * @brief Error value indicating a failed humidity measurement.
