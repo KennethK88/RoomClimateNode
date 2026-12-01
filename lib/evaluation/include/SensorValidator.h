@@ -17,6 +17,9 @@
  * The validation results are provided as individual flags within a
  * ValidationResults structure, allowing each measurement to be
  * evaluated independently.
+ * 
+ * Non-finite temperature and humidity values (NaN and infinity)
+ * are considered invalid.
  */
 class SensorValidator
 {
