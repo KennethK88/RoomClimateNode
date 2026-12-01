@@ -32,10 +32,10 @@ The current battery level calculation uses a linear voltage-to-percentage
 mapping. A more accurate discharge curve is planned.
 
 Measurement values are collected by the SensorCoordinator and
-published via MQTT.
+validated by the SensorValidator.
 
-A SensorValidator is implemented, but its validation results do not
-currently prevent invalid measurements from being published.
+Each measurement is validated independently. Only valid measurements
+are published via MQTT.
 
 ### Communication
 
@@ -63,7 +63,7 @@ The current operating cycle is:
 3. Establish Wi-Fi and MQTT connections.
 4. Process potential OTA update requests.
 5. Acquire sensor and battery measurements.
-6. Publish measurement values via MQTT.
+6. Validate measurements and publish valid measurement values via MQTT.
 7. Disconnect and return to deep sleep.
 
 The deep sleep interval is currently configured to 15 minutes.
@@ -144,7 +144,7 @@ and sequence diagrams.
 - [x] Publish measurements via Wi-Fi/MQTT
 - [x] Integrate measurements into Home Assistant
 - [x] Publish firmware version information
-- [ ] Prevent invalid measurements from being published
+- [x] Prevent invalid measurements from being published
 
 ### Power Management
 
