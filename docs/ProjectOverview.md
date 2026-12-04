@@ -28,8 +28,11 @@ Temperature and relative humidity are measured using an SHT31 sensor.
 Battery voltage is measured through the board-specific ADC circuitry
 and converted into a battery level percentage.
 
-The current battery level calculation uses a linear voltage-to-percentage
-mapping. A more accurate discharge curve is planned.
+Battery level estimation uses piecewise linear interpolation based on
+a configurable battery discharge curve provided by EmbeddedNodeLibs.
+
+The currently selected discharge curve approximates the non-linear
+discharge characteristics of single-cell LiPo batteries.
 
 Measurement values are collected by the SensorCoordinator and
 validated by the SensorValidator.
@@ -110,8 +113,8 @@ The application follows a modular, component-oriented architecture.
 The RoomClimateController coordinates communication, measurement
 acquisition, OTA processing, and power management.
 
-The RoomClimateFactory constructs the required components and
-connects their dependencies.
+The RoomClimateFactory constructs the required components, selects
+the battery discharge curve, and connects their dependencies.
 
 Hardware-specific functionality is separated from application-level
 sensor components through driver interfaces.
@@ -151,7 +154,7 @@ and sequence diagrams.
 - [x] Support battery-powered operation
 - [x] Implement timer-based deep sleep
 - [x] Support periodic measurement and publishing cycles
-- [ ] Implement a non-linear battery discharge curve
+- [x] Implement a non-linear battery discharge curve
 
 ### Firmware Updates
 
