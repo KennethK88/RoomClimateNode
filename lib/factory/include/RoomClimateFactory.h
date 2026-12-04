@@ -13,6 +13,7 @@
 #include <MqttOtaRequestReader.h>
 #include <MqttOtaStatusPublisher.h>
 #include <MqttFirmwareVersionPublisher.h>
+#include <BatteryDischargeCurves.h>
 
 /**
  * @file RoomClimateFactory.h
@@ -53,7 +54,7 @@ class RoomClimateFactory
         MqttOtaRequestReader mqttOtaRequestReader{mqttClientService};
         MqttOtaStatusPublisher mqttOtaStatusPublisher{mqttClientService};
         MqttFirmwareVersionPublisher mqttFirmwareVersionPublisher{mqttClientService};
-        RoomClimateController roomClimateController{sht31Driver, esp32BatteryDriver, wifiConnectionManager, mqttClientService, mqttMeasurementPublisher, firmwareUpdateService, mqttOtaRequestReader, mqttOtaStatusPublisher, mqttFirmwareVersionPublisher, powerManager};
+        RoomClimateController roomClimateController{sht31Driver, esp32BatteryDriver, wifiConnectionManager, mqttClientService, mqttMeasurementPublisher, firmwareUpdateService, mqttOtaRequestReader, mqttOtaStatusPublisher, mqttFirmwareVersionPublisher, powerManager, BatteryDischargeCurves::LIPO_1S.size(), BatteryDischargeCurves::LIPO_1S.data()};
 
     public:
     
