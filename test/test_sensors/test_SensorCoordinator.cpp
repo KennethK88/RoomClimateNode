@@ -1,4 +1,3 @@
-#include <unity.h>
 #include <TemperatureSensor.h>
 #include <HumiditySensor.h>
 #include <BatterySensor.h>
@@ -7,10 +6,20 @@
 #include <SensorCoordinator.h>
 #include <CommonSensorConstants.h>
 #include <BatteryConstants.h>
+#include <BatteryTypes.h>
+
+#include <unity.h>
+#include <array>
 
 namespace
 {
     constexpr float epsilon = 0.1f;
+
+    constexpr std::array<BatteryDischargePoint, 2> TEST_DISCHARGE_CURVE = 
+    {{    
+        {3.00f,   0},
+        {4.20f, 100}
+    }};
 
     class FakeSht31Driver : public ISht31SensorDriver
     {
@@ -40,7 +49,7 @@ void test_read_all_sensors_should_store_sensor_values_in_measurements()
     FakeBatteryDriver fakeBatteryDriver;
     TemperatureSensor temperatureSensor(fakeSht31Driver);
     HumiditySensor humiditySensor(fakeSht31Driver);
-    BatterySensor batterySensor(fakeBatteryDriver);
+    BatterySensor batterySensor(fakeBatteryDriver, TEST_DISCHARGE_CURVE.size(), TEST_DISCHARGE_CURVE.data());
     SensorCoordinator sensorCoordinator(temperatureSensor, humiditySensor, batterySensor);
 
     fakeSht31Driver.currentDriverTemperature = 20.0f;
@@ -63,7 +72,7 @@ void test_read_all_sensors_should_store_updated_sensor_values_in_measurements()
     FakeBatteryDriver fakeBatteryDriver;
     TemperatureSensor temperatureSensor(fakeSht31Driver);
     HumiditySensor humiditySensor(fakeSht31Driver);
-    BatterySensor batterySensor(fakeBatteryDriver);
+    BatterySensor batterySensor(fakeBatteryDriver, TEST_DISCHARGE_CURVE.size(), TEST_DISCHARGE_CURVE.data());
     SensorCoordinator sensorCoordinator(temperatureSensor, humiditySensor, batterySensor);
 
     fakeSht31Driver.currentDriverTemperature = 20.0f;
