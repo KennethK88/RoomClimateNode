@@ -97,17 +97,26 @@ package "EmbeddedNodeLibs (external)" {
         interface IBatteryDriver {
             +init() : void
             +readVoltage() : void
-            +getVoltage() : BatteryVoltage
+            +getVoltage() const : BatteryVoltage
         }
 
         class ESP32BatteryDriver {
             +init() : void
             +readVoltage() : void
-            +getVoltage() : BatteryVoltage
+            +getVoltage() const : BatteryVoltage
         }
 
         class BatterySensor {
-            +getBatteryLevel() : BatteryLevel
+            +getBatteryLevel() const : BatteryLevel
+        }
+
+        class BatteryDischargePoint <<struct>> {
+            +batteryVoltage : BatteryVoltage
+            +batteryLevel : BatteryLevel
+        }
+
+        class BatteryDischargeCurves <<namespace>> {
+            +LIPO_1S : std::array<BatteryDischargePoint, 11>
         }
     }
 
@@ -124,19 +133,22 @@ package "EmbeddedNodeLibs (external)" {
             +isConnected() : bool
             +publish(topic, payload, retain) : bool
             +disconnect() : void
+            +subscribe(topic) : bool
+            +readMessage(topic, topicSize, payload, payloadSize) : bool
         }
     }
 
     package "Firmware and OTA" {
         class FirmwareUpdateService {
             +init() : bool
-            +runMaintenanceWindow() : bool
+            +runMaintenanceWindow() : void
+            +handle() : void
         }
 
         class MqttOtaRequestReader {
             +subscribe() : bool
-            +update() : bool
-            +isOtaRequested() : bool
+            +processMessage(topic, payload) : bool
+            +isOtaRequested() const : bool
         }
 
         class MqttOtaStatusPublisher {
@@ -145,7 +157,7 @@ package "EmbeddedNodeLibs (external)" {
         }
 
         class MqttFirmwareVersionPublisher {
-            +publishFirmwareVersion()
+            +publishFirmwareVersion() : bool
         }
     }
 }
@@ -218,6 +230,11 @@ MqttMeasurementPublisher --> MqttClientService
 
 RoomClimateController ..> Measurements
 RoomClimateController ..> ValidationResults
+RoomClimateFactory ..> BatteryDischargeCurves
+
+BatterySensor --> BatteryDischargePoint
+BatteryDischargeCurves ..> BatteryDischargePoint
+RoomClimateController ..> BatteryDischargePoint
 
 ' ============================================================
 ' MQTT dependencies of reusable services

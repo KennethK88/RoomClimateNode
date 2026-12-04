@@ -83,7 +83,7 @@ end
         end
       end
 
-      FirmwareService --> Controller: true (if window finishes normally)
+      FirmwareService --> Controller: return (if window finishes normally)
       deactivate FirmwareService
       Controller -> StatusPublisher: publishWindowClosed()
       StatusPublisher -> MQTT: publish(status, "window_closed", retain=true)

@@ -92,8 +92,8 @@ class RoomClimateController
          * Initializes the application-level sensor components and connects
          * them through the SensorCoordinator.
          *
-         * Dependencies are provided by reference and must remain valid
-         * throughout the controller's lifetime.
+         * The injected dependencies and the battery discharge curve
+         * must remain valid throughout the controller's lifetime.
          *
          * @param sht31SensorDriver Driver interface for temperature and humidity measurements.
          * @param batteryDriver Driver interface for battery voltage measurements.
@@ -105,6 +105,8 @@ class RoomClimateController
          * @param mqttOtaStatusPublisher Publisher for OTA maintenance window status.
          * @param mqttFirmwareVersionPublisher Publisher for firmware version information.
          * @param powerManager Component responsible for deep sleep handling.
+         * @param arraySize Number of points in the battery discharge curve.
+         * @param batteryDischargePoint Pointer to the first point of the battery discharge curve.
          */
         RoomClimateController(ISht31SensorDriver& sht31SensorDriver, IBatteryDriver& batteryDriver, WiFiConnectionManager& wifiConnectionManager, MqttClientService& mqttClientService, MqttMeasurementPublisher& mqttMeasurementPublisher, FirmwareUpdateService& firmwareUpdateService, MqttOtaRequestReader& mqttOtaRequestReader, MqttOtaStatusPublisher& mqttOtaStatusPublisher, MqttFirmwareVersionPublisher& mqttFirmwareVersionPublisher, PowerManager& powerManager, std::size_t arraySize, const BatteryDischargePoint* batteryDischargePoint);
 

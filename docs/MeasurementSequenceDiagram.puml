@@ -72,6 +72,8 @@ activate Coordinator
 note right of Coordinator
   Retrieves cached values via TemperatureSensor,
   HumiditySensor, and BatterySensor.
+  BatterySensor estimates the battery level using
+  piecewise linear interpolation of the discharge curve.
   Does not trigger another hardware measurement.
 end note
 Coordinator --> Controller: Measurements

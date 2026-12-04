@@ -13,7 +13,7 @@ The goal of this project is to develop a compact, battery-powered ESP32-based ro
 ## Key Features
 
 - Temperature and humidity monitoring using the SHT31 sensor
-- Battery voltage monitoring and battery level estimation
+- Battery voltage monitoring and non-linear battery level estimation using a configurable discharge curve
 - Wi-Fi and MQTT communication with Home Assistant
 - Low-power operation using ESP32 deep sleep
 - MQTT-controlled OTA firmware update windows

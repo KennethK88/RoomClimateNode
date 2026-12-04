@@ -35,6 +35,7 @@
  *
  * Responsibilities:
  * - Construct the SHT31 and battery drivers
+ * - Select the battery discharge curve
  * - Construct Wi-Fi and MQTT communication services
  * - Construct measurement and firmware information publishers
  * - Construct OTA update and request handling components
